@@ -107,11 +107,6 @@ export function buildGoogleCalendarUrl(input: {
   return `https://calendar.google.com/calendar/render?${params.toString().replace('%2F', '/')}`;
 }
 
-export function instagramExploreUrl(hashtag: string): string {
-  const tag = hashtag.startsWith('#') ? hashtag.slice(1) : hashtag;
-  return `https://www.instagram.com/explore/tags/${encodeURIComponent(tag)}/`;
-}
-
 function capitalize(value: string): string {
   if (!value) {
     return value;

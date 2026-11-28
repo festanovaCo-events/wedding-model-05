@@ -1,0 +1,23 @@
+<section class="m05-faq" [attr.aria-label]="info.ariaLabel">
+  @for (item of info.items; track item.question; let index = $index) {
+    <div class="m05-faq__item" [class.m05-faq__item--open]="isOpen(index)">
+      <h3 class="m05-faq__heading">
+        <button
+          type="button"
+          class="m05-faq__question"
+          [attr.aria-expanded]="isOpen(index)"
+          [attr.aria-controls]="'m05-faq-panel-' + index"
+          (click)="toggle(index)"
+        >
+          <span>{{ item.question }}</span>
+          <span class="m05-faq__icon" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="m05-faq__panel" [id]="'m05-faq-panel-' + index" role="region">
+        <div class="m05-faq__panel-inner">
+          <p class="m05-faq__answer">{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</section>

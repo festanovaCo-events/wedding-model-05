@@ -3,42 +3,26 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
-import { MODEL_INFO } from '../../constants/model-info';
+import { MODEL_05_INFO } from '../../constants/m05-info';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
-import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
-import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
-import { ErrorStatusComponent } from '../../shared/components/confirmations/error-status/error-status.component';
+import type { InvitationInfoResponse } from '../../shared/interfaces/invitation.interface';
+import { hasResponded, invitationStatusView } from '../../shared/interfaces/invitation.interface';
+import type { RsvpView } from '../../shared/interfaces/rsvp-view.interface';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
+import { confirmedGuestNamesFromInvitation } from '../../shared/utils/invitation-guests';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
-import {
-  InvitationInfoResponse,
-  hasResponded,
-  invitationStatusView,
-} from '../../shared/interfaces/invitation.interface';
-
-interface RsvpView {
-  invitationData: InvitationInfoResponse | null;
-  error: string | null;
-  isConfirmed: boolean;
-  isDeclined: boolean;
-}
 
 @Component({
-  selector: 'app-model-rsvp',
+  selector: 'app-m05-rsvp',
   standalone: true,
   imports: [
     CommonModule,
     ConfirmationModalHostComponent,
-    ConfirmationStatusComponent,
-    DeclinedStatusComponent,
-    ErrorStatusComponent,
   ],
-  templateUrl: './model-rsvp.component.html',
+  templateUrl: './m05-rsvp.component.html',
 })
-export class ModelRsvpComponent implements OnInit {
-  readonly weddingInfo = WEDDING_INFO;
-  readonly info = MODEL_INFO.rsvp;
+export class M05RsvpComponent implements OnInit {
+  readonly info = MODEL_05_INFO.rsvp;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;
@@ -78,6 +62,18 @@ export class ModelRsvpComponent implements OnInit {
     this.modalFlowService.openConfirmationModal$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.openConfirmation());
+  }
+
+  showRsvpPhoto(view: RsvpView): boolean {
+    return !view.isConfirmed && !view.isDeclined && !view.error;
+  }
+
+  confirmedGuests(invitationData: InvitationInfoResponse | null): string[] {
+    return confirmedGuestNamesFromInvitation(invitationData);
+  }
+
+  padGuestIndex(value: number): string {
+    return value < 10 ? `0${value}` : `${value}`;
   }
 
   openConfirmation(): void {

@@ -1,0 +1,24 @@
+<div class="m05-page">
+  <app-m05-hero />
+  <app-m05-invitation />
+  <app-m05-story />
+  <app-m05-gallery />
+  <app-m05-events />
+  <app-m05-party />
+  <app-m05-rsvp />
+  <app-m05-faq />
+  <app-m05-closing />
+</div>
+
+<app-modal [show]="showConfirmationGuide" (close)="closeGuide()">
+  <div class="m05-guide">
+    <h2 class="m05-guide__title">{{ guide.title }}</h2>
+    <p class="m05-guide__text">{{ guide.text }}</p>
+    <button type="button" class="m05-btn m05-btn--primary" (click)="openConfirmation()">
+      {{ guide.confirmButton }}
+    </button>
+    <button type="button" class="m05-guide__later" (click)="closeGuide()">
+      {{ guide.laterButton }}
+    </button>
+  </div>
+</app-modal>

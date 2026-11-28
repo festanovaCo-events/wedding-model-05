@@ -8,9 +8,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { WEDDING_INFO } from '../../../../constants/wedding-info';
-
-type LetterPhase = 'sealed' | 'open';
-type NudgeState = 'idle' | 'shake';
+import type { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
 @Component({
   selector: 'app-entrance-letter',
@@ -58,12 +56,12 @@ export class EntranceLetterComponent {
 
   get hint(): string {
     if (this.phase === 'open') {
-      return 'La música de fondo es parte de la experiencia';
+      return WEDDING_INFO.entranceHints.open;
     }
     if (!this.ready) {
-      return 'Preparando tu invitación';
+      return WEDDING_INFO.entranceHints.preparing;
     }
-    return 'Toca para abrir';
+    return WEDDING_INFO.entranceHints.openInvitation;
   }
 
   open(): void {

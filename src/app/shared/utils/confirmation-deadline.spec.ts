@@ -1,7 +1,7 @@
 import { shouldShowExpiredInvitationPage } from './confirmation-deadline';
 
-const beforeDeadline = new Date('2026-10-11T12:00:00-05:00');
-const afterDeadline = new Date('2026-11-21T00:00:00-05:00');
+const beforeDeadline = new Date('2027-07-01T12:00:00-05:00');
+const afterDeadline = new Date('2027-08-02T00:00:00-05:00');
 
 describe('shouldShowExpiredInvitationPage', () => {
   it('hides a pending invitation after the deadline', () => {

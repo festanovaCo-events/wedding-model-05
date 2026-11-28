@@ -1,0 +1,60 @@
+<section class="m05-rsvp">
+  @if (view$ | async; as view) {
+    @if (showRsvpPhoto(view)) {
+      <img class="m05-rsvp__photo" [src]="info.photo" [alt]="info.photoAlt" loading="lazy" />
+    }
+
+    <div class="m05-section m05-rsvp__body">
+      @if (view.isConfirmed) {
+        <article class="m05-card m05-rsvp__response" aria-live="polite">
+          <p class="m05-kicker">{{ info.responded.confirmed.kicker }}</p>
+          <h2 class="m05-title">{{ info.responded.confirmed.title }}</h2>
+          <p class="m05-text">{{ info.responded.confirmed.text }}</p>
+          @if (confirmedGuests(view.invitationData); as guests) {
+            @if (guests.length > 0) {
+              <div class="m05-rsvp__guests-block">
+                <div class="m05-rsvp__guests-head">
+                  <span class="m05-rsvp__guests-count" aria-hidden="true">{{ guests.length }}</span>
+                  <p class="m05-rsvp__guests-label">{{ info.responded.confirmed.guestsLabel }}</p>
+                </div>
+                <ul class="m05-rsvp__guests" role="list">
+                  @for (name of guests; track name; let i = $index) {
+                    <li class="m05-rsvp__guest">
+                      <span class="m05-rsvp__guest-index" aria-hidden="true">{{ padGuestIndex(i + 1) }}</span>
+                      <span class="m05-rsvp__guest-name">{{ name }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          }
+        </article>
+      } @else if (view.isDeclined) {
+        <article class="m05-card m05-rsvp__response" aria-live="polite">
+          <p class="m05-kicker">{{ info.responded.declined.kicker }}</p>
+          <h2 class="m05-title">{{ info.responded.declined.title }}</h2>
+          <p class="m05-text">{{ info.responded.declined.text }}</p>
+        </article>
+      } @else if (view.error) {
+        <article class="m05-card m05-rsvp__response" aria-live="polite">
+          <p class="m05-kicker">{{ info.responded.error.kicker }}</p>
+          <h2 class="m05-title">{{ info.responded.error.title }}</h2>
+          <p class="m05-text">{{ info.responded.error.text }}</p>
+          <p class="m05-rsvp__error-hint">{{ info.responded.error.hint }}</p>
+        </article>
+      } @else {
+        <p class="m05-kicker">{{ info.kicker }}</p>
+        <h2 class="m05-title">{{ info.title }}</h2>
+        <p class="m05-text">
+          {{ info.text }}
+          <strong class="m05-rsvp__deadline">{{ info.deadline }}</strong>
+        </p>
+        <button type="button" class="m05-btn m05-btn--solid" (click)="openConfirmation()">
+          {{ info.buttonText }}
+        </button>
+      }
+    </div>
+  }
+</section>
+
+<app-confirmation-modal-host [show]="isConfirmationModalVisible" (close)="closeConfirmationModal()" />

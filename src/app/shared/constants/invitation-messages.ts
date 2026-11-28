@@ -5,4 +5,6 @@ export const INVITATION_MESSAGES = {
   declineError: 'Error al rechazar la invitación. Por favor, intenta nuevamente.',
   accepted: '¡Felicidades! Has sido agendado',
   declined: 'Lamentamos que no puedas asistir. ¡Esperamos verte en otra ocasión!',
+  partialQuotas: (registered: number, seats: number): string =>
+    `Solo estás registrando ${registered} de ${seats} cupos.`,
 } as const;

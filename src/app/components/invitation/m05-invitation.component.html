@@ -1,0 +1,45 @@
+<section class="m05-section m05-invitation">
+  <p class="m05-kicker">{{ info.kicker }}</p>
+  <h2 class="m05-title">{{ info.title }}</h2>
+  <p class="m05-text">{{ info.text }}</p>
+
+  <div class="m05-calendar" role="img" [attr.aria-label]="calendar.monthName + ' ' + calendar.year">
+    <p class="m05-calendar__month">{{ calendar.monthName | titlecase }} {{ calendar.year }}</p>
+    <div class="m05-calendar__grid" aria-hidden="true">
+      @for (weekday of info.weekdays; track $index) {
+        <span class="m05-calendar__weekday">{{ weekday }}</span>
+      }
+      @for (cell of calendar.cells; track $index) {
+        <span
+          class="m05-calendar__day"
+          [class.m05-calendar__day--active]="cell === calendar.highlightedDay"
+        >{{ cell }}</span>
+      }
+    </div>
+  </div>
+
+  <p class="m05-countdown__remaining">{{ countdown.days }} {{ info.countdown.remainingSuffix }}</p>
+  <div class="m05-countdown" aria-live="off">
+    <div class="m05-countdown__unit">
+      <span class="m05-countdown__value">{{ countdown.days }}</span>
+      <span class="m05-countdown__label">{{ info.countdown.labels.days }}</span>
+    </div>
+    <div class="m05-countdown__unit">
+      <span class="m05-countdown__value">{{ pad(countdown.hours) }}</span>
+      <span class="m05-countdown__label">{{ info.countdown.labels.hours }}</span>
+    </div>
+    <div class="m05-countdown__unit">
+      <span class="m05-countdown__value">{{ pad(countdown.minutes) }}</span>
+      <span class="m05-countdown__label">{{ info.countdown.labels.minutes }}</span>
+    </div>
+    <div class="m05-countdown__unit">
+      <span class="m05-countdown__value">{{ pad(countdown.seconds) }}</span>
+      <span class="m05-countdown__label">{{ info.countdown.labels.seconds }}</span>
+    </div>
+  </div>
+
+  <a class="m05-btn m05-btn--ghost" [href]="info.calendarUrl" target="_blank" rel="noopener">
+    <hugeicons-icon [icon]="CalendarIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+    {{ info.calendarCta }}
+  </a>
+</section>

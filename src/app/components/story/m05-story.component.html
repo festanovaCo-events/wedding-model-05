@@ -1,0 +1,27 @@
+<section class="m05-section m05-story">
+  <p class="m05-kicker">{{ info.kicker }}</p>
+  <h2 class="m05-title">{{ info.title }}</h2>
+  <p class="m05-text">{{ info.intro }}</p>
+
+  <article class="m05-card m05-story__card">
+    <p class="m05-card__label">{{ firstChapter.label }}</p>
+    <h3 class="m05-card__title">{{ firstChapter.title }}</h3>
+    <p class="m05-card__text m05-story__preview">{{ firstChapter.text }}</p>
+    <button type="button" class="m05-btn m05-btn--solid" (click)="openStory()">
+      {{ info.cta }}
+    </button>
+  </article>
+</section>
+
+<app-modal [show]="isStoryOpen" (close)="closeStory()">
+  <div class="m05-story-modal">
+    <h2 class="m05-story-modal__title">{{ info.modalTitle }}</h2>
+    @for (chapter of info.chapters; track chapter.label) {
+      <article class="m05-story-modal__chapter">
+        <p class="m05-story-modal__label">{{ chapter.label }}</p>
+        <h3 class="m05-story-modal__chapter-title">{{ chapter.title }}</h3>
+        <p class="m05-story-modal__text">{{ chapter.text }}</p>
+      </article>
+    }
+  </div>
+</app-modal>

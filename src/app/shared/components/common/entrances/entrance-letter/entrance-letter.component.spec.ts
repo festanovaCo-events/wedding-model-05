@@ -14,8 +14,8 @@ describe('EntranceLetterComponent', () => {
 
     fixture = TestBed.createComponent(EntranceLetterComponent);
     component = fixture.componentInstance;
-    component.husbandName = 'Alex';
-    component.wifeName = 'Sam';
+    component.husbandName = 'Ethan';
+    component.wifeName = 'Olivia';
   });
 
   it('stays sealed until the invitation is ready', () => {
@@ -40,8 +40,8 @@ describe('EntranceLetterComponent', () => {
     fixture.detectChanges();
 
     expect(component.phase).toBe('open');
-    expect(fixture.nativeElement.textContent).toContain('Sam');
-    expect(fixture.nativeElement.textContent).toContain('Alex');
+    expect(fixture.nativeElement.textContent).toContain('Olivia');
+    expect(fixture.nativeElement.textContent).toContain('Ethan');
     expect(fixture.nativeElement.querySelector('.crest-frame')).not.toBeNull();
 
     const buttons = fixture.nativeElement.querySelectorAll('.enter-button') as NodeListOf<HTMLButtonElement>;

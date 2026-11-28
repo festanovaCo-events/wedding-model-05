@@ -1,6 +1,6 @@
 <!-- Paso 1: Confirmar asistencia -->
-<div *ngIf="currentStep === 'confirmation'" class="step-content">
-    <h5 class="text-heading font-bold text-[25px] text-center">¿Asistes a nuestra boda?</h5>
+<div *ngIf="currentStep === 'confirmation'" class="step-content confirmation-flow">
+    <h5 class="confirmation-flow__title text-heading font-bold text-[25px] text-center">¿Asistes a nuestra boda?</h5>
 
     <div class="mb-4 flex flex-col gap-5 mt-6 items-center justify-center">
         <div class="">
@@ -9,7 +9,7 @@
                     (change)="willAttend = true; onConfirmChange()"
                     [checked]="willAttend === true"
                     class="form-radio text-primary" />
-                <span class="text-theme-text text-lg">¡Sí! Confirmo</span>
+                <span class="confirmation-flow__option text-theme-text text-lg">¡Sí! Confirmo</span>
             </label>
 
             <label class="inline-flex items-center space-x-2 cursor-pointer">
@@ -17,7 +17,7 @@
                     (change)="willAttend = false; onConfirmChange()"
                     [checked]="willAttend === false"
                     class="form-radio text-primary" />
-                <span class="text-theme-text text-lg">No puedo :(</span>
+                <span class="confirmation-flow__option text-theme-text text-lg">No puedo :(</span>
             </label>
         </div>
     </div>
@@ -46,13 +46,13 @@
     (cancel)="cancelPartialSend()" />
 
 <!-- Paso 2: Animación de carga -->
-<div *ngIf="currentStep === 'loading'" class="step-content flex flex-col items-center justify-center py-12">
+<div *ngIf="currentStep === 'loading'" class="step-content confirmation-flow flex flex-col items-center justify-center py-12">
     <div class="loading-spinner mb-6"></div>
-    <p class="text-theme-text text-lg md:text-xl font-cookie">Cargando...</p>
+    <p class="confirmation-flow__loading text-theme-text text-lg md:text-xl font-cookie">Cargando...</p>
 </div>
 
 <!-- Paso 3: Ingresar acompañantes -->
-<div *ngIf="currentStep === 'guests'" class="step-content">
+<div *ngIf="currentStep === 'guests'" class="step-content confirmation-flow">
     <!-- Mensaje de bienvenida con el nombre del anfitrión -->
     <div *ngIf="hostName" class="mb-4 text-center">
         <p class="text-heading text-xl md:text-2xl lg:text-3xl font-cookie mb-2">

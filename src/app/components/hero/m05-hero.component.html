@@ -1,0 +1,22 @@
+<section class="m05-hero">
+  <img class="m05-hero__photo" [src]="info.photo" [alt]="info.photoAlt" />
+  <div class="m05-hero__shade" aria-hidden="true"></div>
+
+  <div class="m05-hero__content">
+    <p class="m05-hero__invited">{{ info.invitedLabel }}</p>
+    <h1 class="m05-hero__date">
+      <span>{{ info.month | titlecase }}</span>
+      <span>{{ info.day }}</span>
+      <span>{{ info.year }}</span>
+    </h1>
+  </div>
+
+  <div class="m05-hero__footer">
+    <p class="m05-hero__names">
+      <span>{{ info.husbandName }}</span>
+      <span>{{ info.wifeName }}</span>
+    </p>
+    <p class="m05-hero__venue">{{ info.venue }}</p>
+    <p class="m05-hero__hint">{{ info.scrollHint }}</p>
+  </div>
+</section>

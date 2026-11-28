@@ -1,0 +1,7 @@
+<section class="m05-gallery" [attr.aria-label]="info.ariaLabel">
+  @for (photo of info.photos; track photo; let index = $index) {
+    <figure class="m05-gallery__item m05-gallery__item--{{ index + 1 }}">
+      <img [src]="photo" [alt]="info.photoAlt" loading="lazy" />
+    </figure>
+  }
+</section>

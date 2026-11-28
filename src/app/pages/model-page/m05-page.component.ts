@@ -4,10 +4,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { ModelHeroComponent } from '../../components/hero/model-hero.component';
-import { ModelEventsComponent } from '../../components/events/model-events.component';
-import { ModelGiftsComponent } from '../../components/gifts/model-gifts.component';
-import { ModelRsvpComponent } from '../../components/rsvp/model-rsvp.component';
+import { MODEL_05_INFO } from '../../constants/m05-info';
+import { M05HeroComponent } from '../../components/hero/m05-hero.component';
+import { M05InvitationComponent } from '../../components/invitation/m05-invitation.component';
+import { M05StoryComponent } from '../../components/story/m05-story.component';
+import { M05GalleryComponent } from '../../components/gallery/m05-gallery.component';
+import { M05EventsComponent } from '../../components/events/m05-events.component';
+import { M05PartyComponent } from '../../components/party/m05-party.component';
+import { M05RsvpComponent } from '../../components/rsvp/m05-rsvp.component';
+import { M05FaqComponent } from '../../components/faq/m05-faq.component';
+import { M05ClosingComponent } from '../../components/closing/m05-closing.component';
 import { ModalComponent } from '../../shared/components/common/modal/modal.component';
 import { ConfirmationGuideStore } from '../../shared/services/confirmation-guide.store';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
@@ -16,19 +22,25 @@ import { InvitationInfoResponse, hasResponded } from '../../shared/interfaces/in
 import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation-deadline';
 
 @Component({
-  selector: 'app-model-page',
+  selector: 'app-m05-page',
   standalone: true,
   imports: [
     CommonModule,
-    ModelHeroComponent,
-    ModelEventsComponent,
-    ModelGiftsComponent,
-    ModelRsvpComponent,
+    M05HeroComponent,
+    M05InvitationComponent,
+    M05StoryComponent,
+    M05GalleryComponent,
+    M05EventsComponent,
+    M05PartyComponent,
+    M05RsvpComponent,
+    M05FaqComponent,
+    M05ClosingComponent,
     ModalComponent,
   ],
-  templateUrl: './model-page.component.html',
+  templateUrl: './m05-page.component.html',
 })
-export class ModelPageComponent implements OnInit {
+export class M05PageComponent implements OnInit {
+  readonly guide = MODEL_05_INFO.confirmationGuide;
   showConfirmationGuide = false;
 
   private readonly destroyRef = inject(DestroyRef);

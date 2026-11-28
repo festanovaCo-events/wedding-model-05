@@ -1,0 +1,55 @@
+<section class="m05-section m05-plan">
+  <p class="m05-kicker">{{ plan.kicker }}</p>
+  <h2 class="m05-title">{{ plan.title }}</h2>
+
+  <ol class="m05-timeline">
+    @for (item of plan.items; track item.title) {
+      <li class="m05-timeline__item m05-timeline__item--{{ item.side }}">
+        <p class="m05-timeline__time">{{ item.time }}</p>
+        <p class="m05-timeline__title">{{ item.title }}</p>
+        <p class="m05-timeline__place">{{ item.place }}</p>
+      </li>
+    }
+  </ol>
+
+  <a class="m05-btn m05-btn--ghost" [href]="plan.calendarUrl" target="_blank" rel="noopener">
+    <hugeicons-icon [icon]="CalendarIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+    {{ plan.calendarCta }}
+  </a>
+</section>
+
+<section class="m05-venues">
+  @for (venue of venues.items; track venue.label; let first = $first) {
+    @if (!first) {
+      <p class="m05-venues__followed">{{ venues.followedBy }}</p>
+    }
+    <article class="m05-card m05-venue">
+      <p class="m05-card__label">{{ venue.label }}</p>
+      <h3 class="m05-card__title m05-venue__place">{{ venue.place }}</h3>
+
+      <ul class="m05-venue__details">
+        <li>
+          <hugeicons-icon [icon]="LocationIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+          <span>{{ venue.address }}</span>
+        </li>
+        <li>
+          <hugeicons-icon [icon]="LocationIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+          <span>{{ venue.area }}</span>
+        </li>
+        <li>
+          <hugeicons-icon [icon]="ClockIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+          <span>{{ venue.time }}</span>
+        </li>
+      </ul>
+
+      <a class="m05-btn m05-btn--solid" [href]="venue.mapsUrl" target="_blank" rel="noopener">
+        <hugeicons-icon [icon]="DirectionsIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+        {{ actions.directions }}
+      </a>
+      <a class="m05-btn m05-btn--ghost" [href]="venue.calendarUrl" target="_blank" rel="noopener">
+        <hugeicons-icon [icon]="CalendarIcon" [size]="16" color="currentColor" [strokeWidth]="1.6" />
+        {{ actions.calendar }}
+      </a>
+    </article>
+  }
+</section>

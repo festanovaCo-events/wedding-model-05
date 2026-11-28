@@ -2,27 +2,33 @@ import { ACTIVE_THEME } from '../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
-  formatEventDateLabel,
+  formatModelDate,
   formatLongDate,
-  instagramExploreUrl,
   toGoogleCalendarStamp,
 } from '../utils/wedding-datetime';
 
-const HUSBAND_NAME = 'Alex';
-const WIFE_NAME = 'Sam';
-const HASHTAG = `#${HUSBAND_NAME}&${WIFE_NAME}`;
+const HUSBAND_NAME = 'Ethan';
+const WIFE_NAME = 'Olivia';
+const HASHTAG = `#${HUSBAND_NAME}Y${WIFE_NAME}`;
 const CALENDAR_DETAILS = 'Te esperamos en este momento especial.';
 
-const CEREMONY_START = '2026-09-12T17:00:00-05:00';
-const CEREMONY_END = '2026-09-12T18:00:00-05:00';
-const PARTY_START = '2026-09-12T19:30:00-05:00';
-const PARTY_END = '2026-09-12T23:00:00-05:00';
-const CONFIRMATION_DEADLINE = '2026-11-20T23:59:59-05:00';
+const CEREMONY_START = '2027-08-18T17:30:00-05:00';
+const CEREMONY_END = '2027-08-18T18:15:00-05:00';
+const COCKTAIL_START = '2027-08-18T18:15:00-05:00';
+const SHUTTLE_START = '2027-08-18T19:00:00-05:00';
+const RECEPTION_START = '2027-08-18T19:30:00-05:00';
+const RECEPTION_END = '2027-08-19T01:00:00-05:00';
+const DANCING_START = '2027-08-18T22:00:00-05:00';
+const CONFIRMATION_DEADLINE = '2027-08-01T23:59:59-05:00';
 
-const CEREMONY_PLACE = 'Lugar de la ceremonia';
-const CEREMONY_ADDRESS = 'Dirección de la ceremonia';
-const PARTY_PLACE = 'Lugar de la fiesta';
-const PARTY_ADDRESS = 'Dirección de la fiesta';
+const CEREMONY_PLACE = 'Mirador del Observatorio';
+const CEREMONY_AREA = 'Terraza Oeste';
+const CEREMONY_ADDRESS = 'Carrera 00 # 00-00, Bogotá';
+const RECEPTION_PLACE = 'Gran Hotel Estelar';
+const RECEPTION_AREA = 'Salón Estelar';
+const RECEPTION_ADDRESS = 'Calle 00 # 00-00, Bogotá';
+
+const ASSETS_DIR = 'assets/images/model-05';
 
 /** Entrada: 'letter' abre una carta al hacer clic; 'heart' usa el loader del corazón. */
 export type EntranceAnimation = 'heart' | 'letter';
@@ -41,8 +47,17 @@ function calendarUrl(title: string, startsAt: string, endsAt: string, location: 
   });
 }
 
+function mapsSearchUrl(place: string, address: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, ${address}`)}`;
+}
+
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
+  entranceHints: {
+    open: 'La música de fondo es parte de la experiencia',
+    preparing: 'Preparando tu invitación',
+    openInvitation: 'Toca para abrir',
+  },
 
   couple: {
     husbandName: HUSBAND_NAME,
@@ -59,40 +74,40 @@ export const WEDDING_INFO = {
   dates: {
     bannerDate: formatBannerDate(CEREMONY_START),
     weddingDate: CEREMONY_START,
-    ceremonyDate: formatEventDateLabel(CEREMONY_START),
-    partyDate: formatEventDateLabel(PARTY_START),
-    ceremonyDateTimeISO: toGoogleCalendarStamp(CEREMONY_START),
-    ceremonyEndDateTimeISO: toGoogleCalendarStamp(CEREMONY_END),
-    partyDateTimeISO: toGoogleCalendarStamp(PARTY_START),
-    partyEndDateTimeISO: toGoogleCalendarStamp(PARTY_END),
-  },
-
-  quote: {
-    text: 'Una frase de la pareja va aquí.',
+    parts: formatModelDate(CEREMONY_START),
+    cocktailStart: COCKTAIL_START,
+    shuttleStart: SHUTTLE_START,
+    dancingStart: DANCING_START,
   },
 
   events: {
     ceremony: {
-      title: 'Ceremonia',
       place: CEREMONY_PLACE,
+      area: CEREMONY_AREA,
       address: CEREMONY_ADDRESS,
-      location: 'Dirección de la ceremonia',
-      date: formatEventDateLabel(CEREMONY_START),
       startsAt: CEREMONY_START,
       endsAt: CEREMONY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Ceremonia', CEREMONY_START, CEREMONY_END, `${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`),
+      mapsUrl: mapsSearchUrl(CEREMONY_PLACE, CEREMONY_ADDRESS),
+      calendarUrl: calendarUrl(
+        'Ceremonia',
+        CEREMONY_START,
+        CEREMONY_END,
+        `${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`,
+      ),
     },
-    party: {
-      title: 'Fiesta',
-      place: PARTY_PLACE,
-      address: PARTY_ADDRESS,
-      location: 'Dirección de la fiesta',
-      date: formatEventDateLabel(PARTY_START),
-      startsAt: PARTY_START,
-      endsAt: PARTY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Fiesta', PARTY_START, PARTY_END, `${PARTY_PLACE}, ${PARTY_ADDRESS}`),
+    reception: {
+      place: RECEPTION_PLACE,
+      area: RECEPTION_AREA,
+      address: RECEPTION_ADDRESS,
+      startsAt: RECEPTION_START,
+      endsAt: RECEPTION_END,
+      mapsUrl: mapsSearchUrl(RECEPTION_PLACE, RECEPTION_ADDRESS),
+      calendarUrl: calendarUrl(
+        'Recepción',
+        RECEPTION_START,
+        RECEPTION_END,
+        `${RECEPTION_PLACE}, ${RECEPTION_ADDRESS}`,
+      ),
     },
   },
 
@@ -105,21 +120,18 @@ export const WEDDING_INFO = {
   assets: {
     bannerImage: ACTIVE_THEME.assets.bannerImage,
     decoration: ACTIVE_THEME.assets.decoration,
+    heroPhoto: `${ASSETS_DIR}/hero.jpg`,
+    galleryPhotos: [
+      `${ASSETS_DIR}/gallery-1.jpg`,
+      `${ASSETS_DIR}/gallery-2.jpg`,
+      `${ASSETS_DIR}/gallery-3.jpg`,
+      `${ASSETS_DIR}/gallery-4.jpg`,
+    ],
+    bestManPhoto: `${ASSETS_DIR}/party-best-man.jpg`,
+    groomsmanPhoto: `${ASSETS_DIR}/party-groomsman.jpg`,
+    rsvpPhoto: `${ASSETS_DIR}/rsvp.jpg`,
+    closingPhoto: `${ASSETS_DIR}/closing.jpg`,
   },
 
   animations: ACTIVE_THEME.animations,
-
-  sections: {
-    gifts: {
-      title: 'Regalos',
-      description: 'El texto de la sección de regalos va aquí.',
-    },
-    instagram: {
-      title: 'Fotos del día',
-      description: 'Invita a compartir las fotos de la celebración.',
-      buttonText: 'Ver en Instagram',
-      hashtag: HASHTAG,
-      url: instagramExploreUrl(HASHTAG),
-    },
-  },
 };

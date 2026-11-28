@@ -4,20 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
+import { COMPONENT_TIMINGS } from '../../../constants/component-timings';
 import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
 import { GuestList } from '../../../domain/guest-list';
+import type { ConfirmationStep } from '../../../interfaces/confirmation.interface';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.component';
-
-type ConfirmationStep =
-  | 'confirmation'
-  | 'loading'
-  | 'guests'
-  | 'decline-confirmation'
-  | 'partial-quotas-confirmation';
-
-const GUEST_STEP_DELAY_MS = 1500;
 
 @Component({
   selector: 'app-content-confirmation-modal',
@@ -83,7 +76,7 @@ export class ContentConfirmationModalComponent implements OnInit {
   get partialQuotasMessage(): string {
     const registered = this.guestList.names.length;
     const seats = this.guestList.maximumSeats;
-    return `Solo estás registrando ${registered} de ${seats} cupos.`;
+    return INVITATION_MESSAGES.partialQuotas(registered, seats);
   }
 
   onConfirmChange(): void {
@@ -91,7 +84,7 @@ export class ContentConfirmationModalComponent implements OnInit {
       this.currentStep = 'loading';
       this.guestStepTimer = window.setTimeout(() => {
         this.currentStep = 'guests';
-      }, GUEST_STEP_DELAY_MS);
+      }, COMPONENT_TIMINGS.guestStepDelayMs);
       return;
     }
 
