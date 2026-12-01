@@ -1,5 +1,7 @@
 import type { InvitationInfoResponse } from '../interfaces/invitation.interface';
 
+const GUEST_INDEX_PAD_LENGTH = 2;
+
 export function confirmedGuestNamesFromInvitation(
   invitationData: InvitationInfoResponse | null,
 ): string[] {
@@ -14,4 +16,8 @@ export function confirmedGuestNamesFromInvitation(
   }
 
   return invitation.name ? [invitation.name] : [];
+}
+
+export function formatGuestIndex(value: number): string {
+  return String(value).padStart(GUEST_INDEX_PAD_LENGTH, '0');
 }
