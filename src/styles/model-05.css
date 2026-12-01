@@ -1264,6 +1264,101 @@ html:has(.m05-page) app-confirm-alert .confirm-alert__cancel:hover {
   color: var(--m05-cream) !important;
 }
 
+/* ---------- Vista de invitación expirada ---------- */
+
+app-wedding-expired-page {
+  font-family: var(--m05-sans);
+}
+
+app-wedding-expired-page .font-cookie {
+  font-family: var(--m05-serif);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+app-wedding-expired-page h1 {
+  font-size: 1.7rem;
+}
+
+app-wedding-expired-page h2,
+app-wedding-expired-page app-expired-banner .font-cookie {
+  font-size: 1.15rem;
+}
+
+app-wedding-expired-page app-invitation-card .font-cookie {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+app-wedding-expired-page header > p.uppercase {
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+}
+
+app-wedding-expired-page .text-sm {
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+app-wedding-expired-page .text-xs {
+  font-size: 0.58rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  app-wedding-expired-page h1 {
+    font-size: 2.1rem;
+  }
+
+  app-wedding-expired-page h2,
+  app-wedding-expired-page app-expired-banner .font-cookie {
+    font-size: 1.4rem;
+  }
+
+  app-wedding-expired-page app-invitation-card .font-cookie {
+    font-size: 1.05rem;
+  }
+
+  app-wedding-expired-page header > p.uppercase {
+    font-size: 0.68rem;
+  }
+
+  app-wedding-expired-page .text-sm {
+    font-size: 0.88rem;
+  }
+
+  app-wedding-expired-page .text-xs {
+    font-size: 0.68rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  app-wedding-expired-page h1 {
+    font-size: 2.4rem;
+  }
+
+  app-wedding-expired-page h2,
+  app-wedding-expired-page app-expired-banner .font-cookie {
+    font-size: 1.6rem;
+  }
+
+  app-wedding-expired-page app-invitation-card .font-cookie {
+    font-size: 1.2rem;
+  }
+
+  app-wedding-expired-page header > p.uppercase {
+    font-size: 0.72rem;
+  }
+
+  app-wedding-expired-page .text-sm {
+    font-size: 0.95rem;
+  }
+
+  app-wedding-expired-page .text-xs {
+    font-size: 0.72rem;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 768px) {
