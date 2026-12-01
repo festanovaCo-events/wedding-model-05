@@ -5,11 +5,12 @@ import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { MODEL_05_INFO } from '../../constants/m05-info';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
-import type { InvitationInfoResponse } from '../../shared/interfaces/invitation.interface';
+import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
+import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
+import { ErrorStatusComponent } from '../../shared/components/confirmations/error-status/error-status.component';
 import { hasResponded, invitationStatusView } from '../../shared/interfaces/invitation.interface';
 import type { RsvpView } from '../../shared/interfaces/rsvp-view.interface';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
-import { confirmedGuestNamesFromInvitation } from '../../shared/utils/invitation-guests';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
 
 @Component({
@@ -18,6 +19,9 @@ import { ModalFlowService } from '../../shared/services/modal-flow.service';
   imports: [
     CommonModule,
     ConfirmationModalHostComponent,
+    ConfirmationStatusComponent,
+    DeclinedStatusComponent,
+    ErrorStatusComponent,
   ],
   templateUrl: './m05-rsvp.component.html',
 })
@@ -66,14 +70,6 @@ export class M05RsvpComponent implements OnInit {
 
   showRsvpPhoto(view: RsvpView): boolean {
     return !view.isConfirmed && !view.isDeclined && !view.error;
-  }
-
-  confirmedGuests(invitationData: InvitationInfoResponse | null): string[] {
-    return confirmedGuestNamesFromInvitation(invitationData);
-  }
-
-  padGuestIndex(value: number): string {
-    return value < 10 ? `0${value}` : `${value}`;
   }
 
   openConfirmation(): void {
