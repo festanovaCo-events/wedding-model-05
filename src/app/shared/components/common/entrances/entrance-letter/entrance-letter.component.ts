@@ -7,7 +7,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { WEDDING_INFO } from '../../../../constants/wedding-info';
+import { WEDDING_INFO } from '../../../../constants/identity/wedding.constant';
 import type { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
 @Component({

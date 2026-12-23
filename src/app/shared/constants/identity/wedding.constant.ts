@@ -1,11 +1,11 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
+import { ACTIVE_THEME } from '../../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
   formatModelDate,
   formatLongDate,
   toGoogleCalendarStamp,
-} from '../utils/wedding-datetime';
+} from '../../utils/wedding-datetime';
 
 const HUSBAND_NAME = 'Ethan';
 const WIFE_NAME = 'Olivia';

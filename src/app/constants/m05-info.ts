@@ -1,4 +1,4 @@
-import { WEDDING_INFO } from '../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../shared/constants/identity/wedding.constant';
 import { formatModelTime } from '../shared/utils/wedding-datetime';
 
 export type M05TimelineSide = 'left' | 'right';
