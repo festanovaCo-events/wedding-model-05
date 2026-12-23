@@ -4,8 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
-import { COMPONENT_TIMINGS } from '../../../constants/component-timings';
-import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
+import { INVITATION_MESSAGES } from '../../../constants/copy/invitation-messages.constant';
 import { GuestList } from '../../../domain/guest-list';
 import type { ConfirmationStep } from '../../../interfaces/confirmation.interface';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
@@ -21,6 +22,8 @@ import { ConfirmAlertComponent } from '../../common/confirm-alert/confirm-alert.
 })
 export class ContentConfirmationModalComponent implements OnInit {
   @Output() closeModal = new EventEmitter<void>();
+
+  readonly copy = CONFIRMATION_COPY;
 
   currentStep: ConfirmationStep = 'confirmation';
   willAttend: boolean | null = null;
@@ -72,7 +75,7 @@ export class ContentConfirmationModalComponent implements OnInit {
   get partialQuotasMessage(): string {
     const registered = this.guestList.names.length;
     const seats = this.guestList.maximumSeats;
-    return INVITATION_MESSAGES.partialQuotas(registered, seats);
+    return CONFIRMATION_COPY.partialQuotas(registered, seats);
   }
 
   onConfirmChange(): void {
@@ -80,7 +83,7 @@ export class ContentConfirmationModalComponent implements OnInit {
       this.currentStep = 'loading';
       this.guestStepTimer = window.setTimeout(() => {
         this.currentStep = 'guests';
-      }, COMPONENT_TIMINGS.guestStepDelayMs);
+      }, GUEST_STEP_DELAY_MS);
       return;
     }
 

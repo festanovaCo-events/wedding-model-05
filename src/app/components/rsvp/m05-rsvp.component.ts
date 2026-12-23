@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { MODEL_05_INFO } from '../../constants/m05-info';
+import { MODEL_05_ASSETS } from '../../constants/assets/m05.constant';
+import { MODEL_05_INFO } from '../../constants/copy/m05.constant';
+import { MODEL_05_IDENTITY } from '../../constants/identity/m05.constant';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
@@ -27,6 +29,8 @@ import { ModalFlowService } from '../../shared/services/modal-flow.service';
 })
 export class M05RsvpComponent implements OnInit {
   readonly info = MODEL_05_INFO.rsvp;
+  readonly identity = MODEL_05_IDENTITY.rsvp;
+  readonly assets = MODEL_05_ASSETS;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;

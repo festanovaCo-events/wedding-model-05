@@ -68,7 +68,7 @@ Estas reglas se aplican en el SPA de invitación Festanova (template o modelo se
 - UI del modelo: `src/app/components/` (hero, events, gifts, rsvp, …).
 - Página: `src/app/pages/model-page/`.
 - Shared: `src/app/shared/` (servicios, dominio, temas, layout, confirmaciones).
-- Copy y datos del modelo: `src/app/constants/model-info.ts` + `src/app/shared/constants/wedding-info.ts`.
+- Copy y datos del modelo: `src/app/constants/copy/m05.constant.ts`, `src/app/constants/identity/m05.constant.ts` + `src/app/shared/constants/identity/wedding.constant.ts`.
 - Estilos del modelo: `src/styles/model.css` (shell 1280px + breakpoints 768/1024; prefijo propio del modelo si aplica).
 - Assets: `src/assets/images/` (sin subcarpeta del modelId salvo que el diseño lo exija).
 - No uses `src/app/features/`; esa ruta ya no existe en la plantilla.

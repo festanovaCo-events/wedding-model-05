@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MODEL_05_INFO } from '../../../../constants/m05-info';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-declined-status',
@@ -7,5 +7,5 @@ import { MODEL_05_INFO } from '../../../../constants/m05-info';
   templateUrl: './declined-status.component.html',
 })
 export class DeclinedStatusComponent {
-  readonly content = MODEL_05_INFO.rsvp.responded.declined;
+  readonly copy = CONFIRMATION_COPY;
 }

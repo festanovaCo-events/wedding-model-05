@@ -1,12 +1,12 @@
 <article class="m05-card m05-rsvp__response" aria-live="polite">
-  <p class="m05-kicker">{{ content.kicker }}</p>
-  <h2 class="m05-title">{{ content.title }}</h2>
-  <p class="m05-text">{{ content.text }}</p>
+  <p class="m05-kicker">{{ copy.acceptedKicker }}</p>
+  <h2 class="m05-title">{{ copy.acceptedTitle }}</h2>
+  <p class="m05-text">{{ copy.acceptedText }}</p>
   @if (confirmedGuestNames.length > 0) {
     <div class="m05-rsvp__guests-block">
       <div class="m05-rsvp__guests-head">
         <span class="m05-rsvp__guests-count" aria-hidden="true">{{ confirmedGuestNames.length }}</span>
-        <p class="m05-rsvp__guests-label">{{ content.guestsLabel }}</p>
+        <p class="m05-rsvp__guests-label">{{ copy.guestsHeading }}</p>
       </div>
       <ul class="m05-rsvp__guests" role="list">
         @for (name of confirmedGuestNames; track name; let i = $index) {

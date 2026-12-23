@@ -1,11 +1,11 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
+import { ACTIVE_THEME } from '../../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
   formatModelDate,
   formatLongDate,
   toGoogleCalendarStamp,
-} from '../utils/wedding-datetime';
+} from '../../utils/wedding-datetime';
 
 const HUSBAND_NAME = 'Ethan';
 const WIFE_NAME = 'Olivia';
@@ -53,11 +53,6 @@ function mapsSearchUrl(place: string, address: string): string {
 
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
-  entranceHints: {
-    open: 'La música de fondo es parte de la experiencia',
-    preparing: 'Preparando tu invitación',
-    openInvitation: 'Toca para abrir',
-  },
 
   couple: {
     husbandName: HUSBAND_NAME,
