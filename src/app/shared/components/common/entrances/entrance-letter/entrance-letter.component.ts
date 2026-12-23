@@ -7,6 +7,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
+import { ENTRANCE_COPY } from '../../../../constants/copy/entrance.constant';
 import { WEDDING_INFO } from '../../../../constants/identity/wedding.constant';
 import type { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
@@ -49,6 +50,7 @@ export class EntranceLetterComponent {
 
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';
+  readonly copy = ENTRANCE_COPY;
   readonly dateLabel = WEDDING_INFO.dates.bannerDate;
   readonly reduceMotion =
     typeof window !== 'undefined' &&
@@ -56,12 +58,12 @@ export class EntranceLetterComponent {
 
   get hint(): string {
     if (this.phase === 'open') {
-      return WEDDING_INFO.entranceHints.open;
+      return this.copy.musicNote;
     }
     if (!this.ready) {
-      return WEDDING_INFO.entranceHints.preparing;
+      return this.copy.preparing;
     }
-    return WEDDING_INFO.entranceHints.openInvitation;
+    return this.copy.tapToOpen;
   }
 
   open(): void {

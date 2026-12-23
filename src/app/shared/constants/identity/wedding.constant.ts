@@ -53,11 +53,6 @@ function mapsSearchUrl(place: string, address: string): string {
 
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
-  entranceHints: {
-    open: 'La música de fondo es parte de la experiencia',
-    preparing: 'Preparando tu invitación',
-    openInvitation: 'Toca para abrir',
-  },
 
   couple: {
     husbandName: HUSBAND_NAME,
