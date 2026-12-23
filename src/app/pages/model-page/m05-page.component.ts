@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
 import { MODEL_05_INFO } from '../../constants/m05-info';
+import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE, TOKEN_QUERY_PARAM } from '../../shared/constants/navigation/app-routes.constant';
 import { M05HeroComponent } from '../../components/hero/m05-hero.component';
 import { M05InvitationComponent } from '../../components/invitation/m05-invitation.component';
 import { M05StoryComponent } from '../../components/story/m05-story.component';
@@ -60,8 +61,8 @@ export class M05PageComponent implements OnInit {
     this.route.queryParams
       .pipe(
         switchMap((params) => {
-          this.isPreviewMode = params['preview'] === '1';
-          const invitationToken = typeof params['token'] === 'string' ? params['token'] : undefined;
+          this.isPreviewMode = params[PREVIEW_QUERY_PARAM] === PREVIEW_QUERY_VALUE;
+          const invitationToken = typeof params[TOKEN_QUERY_PARAM] === 'string' ? params[TOKEN_QUERY_PARAM] : undefined;
 
           if (!invitationToken) {
             this.invitationLoadPending = false;
@@ -115,7 +116,7 @@ export class M05PageComponent implements OnInit {
 
     const status = data.data.invitation.status;
     if (!this.isPreviewMode && shouldShowExpiredInvitationPage(status)) {
-      void this.router.navigate(['/expired'], {
+      void this.router.navigate([APP_ROUTES.expired], {
         queryParamsHandling: 'preserve',
         replaceUrl: true,
       });

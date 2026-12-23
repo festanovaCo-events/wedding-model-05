@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../constants/navigation/app-routes.constant';
 
 @Component({
   selector: 'app-invitation-card',
@@ -48,11 +49,11 @@ export class InvitationCardComponent implements OnChanges {
 
     try {
       const parsed = new URL(url, window.location.origin);
-      parsed.searchParams.set('preview', '1');
+      parsed.searchParams.set(PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE);
       return parsed.toString();
     } catch {
       const separator = url.includes('?') ? '&' : '?';
-      return `${url}${separator}preview=1`;
+      return `${url}${separator}${PREVIEW_QUERY_PARAM}=${PREVIEW_QUERY_VALUE}`;
     }
   }
 }

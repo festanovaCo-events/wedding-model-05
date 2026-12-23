@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
-import { MODEL_IDENTITY } from '../../constants/identity/model-identity.constant';
+import { APP_ROUTES, INVITATION_PREVIEW_PATH, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';
 import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationStateService } from '../../services/invitation-state.service';
 import { InvitationInfoResponse } from '../../interfaces/invitation.interface';
@@ -43,7 +43,7 @@ export class WeddingExpiredPageComponent implements OnInit {
       )
       .subscribe((data) => {
         if (!shouldShowExpiredInvitationPage(data.data.invitation.status)) {
-          void this.router.navigate(['/'], {
+          void this.router.navigate([APP_ROUTES.home], {
             queryParamsHandling: 'preserve',
             replaceUrl: true,
           });
@@ -52,7 +52,7 @@ export class WeddingExpiredPageComponent implements OnInit {
 
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const token =
-        (params['token'] as string | undefined) ??
+        (params[TOKEN_QUERY_PARAM] as string | undefined) ??
         this.invitationStateService.getToken() ??
         undefined;
 
@@ -60,13 +60,9 @@ export class WeddingExpiredPageComponent implements OnInit {
         return;
       }
 
-      this.invitationUrl = this.invitationPublicUrl(token);
+      this.invitationUrl = `${window.location.origin}${INVITATION_PREVIEW_PATH}?${TOKEN_QUERY_PARAM}=${encodeURIComponent(token)}`;
       this.invitationStateService.load(token).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
     });
   }
 
-  private invitationPublicUrl(token: string): string {
-    const prefix = MODEL_IDENTITY.baseHref === '/' ? '' : MODEL_IDENTITY.baseHref.replace(/\/$/, '');
-    return `${window.location.origin}${prefix}?token=${encodeURIComponent(token)}`;
-  }
 }
