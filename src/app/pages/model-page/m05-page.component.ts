@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { MODEL_05_INFO } from '../../constants/m05-info';
+import { MODEL_05_INFO } from '../../constants/copy/m05.constant';
 import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE, TOKEN_QUERY_PARAM } from '../../shared/constants/navigation/app-routes.constant';
 import { M05HeroComponent } from '../../components/hero/m05-hero.component';
 import { M05InvitationComponent } from '../../components/invitation/m05-invitation.component';

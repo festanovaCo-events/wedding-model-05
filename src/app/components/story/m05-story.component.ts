@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MODEL_05_INFO } from '../../constants/m05-info';
+import { MODEL_05_INFO } from '../../constants/copy/m05.constant';
 import { ModalComponent } from '../../shared/components/common/modal/modal.component';
 
 @Component({

@@ -1,7 +1,7 @@
 <section class="m05-rsvp">
   @if (view$ | async; as view) {
     @if (showRsvpPhoto(view)) {
-      <img class="m05-rsvp__photo" [src]="info.photo" [alt]="info.photoAlt" loading="lazy" />
+      <img class="m05-rsvp__photo" [src]="assets.rsvpPhoto" [alt]="info.photoAlt" loading="lazy" />
     }
 
     <div class="m05-section m05-rsvp__body">
@@ -16,7 +16,7 @@
         <h2 class="m05-title">{{ info.title }}</h2>
         <p class="m05-text">
           {{ info.text }}
-          <strong class="m05-rsvp__deadline">{{ info.deadline }}</strong>
+          <strong class="m05-rsvp__deadline">{{ identity.deadline }}</strong>
         </p>
         <button type="button" class="m05-btn m05-btn--solid" (click)="openConfirmation()">
           {{ info.buttonText }}
