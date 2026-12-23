@@ -4,7 +4,7 @@ import { interval } from 'rxjs';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { Calendar03Icon } from '@hugeicons/core-free-icons';
 import { MODEL_05_INFO } from '../../constants/m05-info';
-import { COMPONENT_TIMINGS } from '../../shared/constants/component-timings';
+import { COUNTDOWN_TICK_MS } from '../../shared/constants/timing/ui-timing.constant';
 import { buildCalendarMonth } from '../../shared/utils/calendar-month';
 import {
   CountdownParts,
@@ -29,7 +29,7 @@ export class M05InvitationComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    const subscription = interval(COMPONENT_TIMINGS.countdownTickMs).subscribe(() => {
+    const subscription = interval(COUNTDOWN_TICK_MS).subscribe(() => {
       this.countdown = remainingCountdown(this.info.targetDate);
     });
 

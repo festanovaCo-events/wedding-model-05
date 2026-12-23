@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
-import { COMPONENT_TIMINGS } from '../../../constants/component-timings';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
 import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
 import { GuestList } from '../../../domain/guest-list';
 import type { ConfirmationStep } from '../../../interfaces/confirmation.interface';
@@ -80,7 +80,7 @@ export class ContentConfirmationModalComponent implements OnInit {
       this.currentStep = 'loading';
       this.guestStepTimer = window.setTimeout(() => {
         this.currentStep = 'guests';
-      }, COMPONENT_TIMINGS.guestStepDelayMs);
+      }, GUEST_STEP_DELAY_MS);
       return;
     }
 
