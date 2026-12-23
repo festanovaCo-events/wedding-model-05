@@ -2,6 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../constants/navigation/app-routes.constant';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 
 @Component({
   selector: 'app-invitation-card',
@@ -13,6 +14,8 @@ import { PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../constants/naviga
 export class InvitationCardComponent implements OnChanges {
   /** URL absoluta de la invitación (con token). Se abre en iframe con preview=1. */
   @Input() invitationUrl = '';
+
+  readonly copy = EXPIRED_INVITATION_COPY;
 
   isOpen = false;
   /** Hasta un clic, una capa tapa el iframe para que el scroll sea de la página. */
