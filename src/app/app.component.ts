@@ -9,7 +9,6 @@ import { applyThemeStyleProperties } from './shared/themes/theme-utils';
   standalone: true,
   imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit {
   title = MODEL_IDENTITY.packageName;

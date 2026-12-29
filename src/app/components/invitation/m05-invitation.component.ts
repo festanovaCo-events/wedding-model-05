@@ -2,7 +2,7 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
 import { interval } from 'rxjs';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { Calendar03Icon } from '@hugeicons/core-free-icons';
+import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';
 import { MODEL_05_INFO } from '../../constants/copy/m05.constant';
 import { MODEL_05_IDENTITY } from '../../constants/identity/m05.constant';
 import { COUNTDOWN_TICK_MS } from '../../shared/constants/timing/ui-timing.constant';
