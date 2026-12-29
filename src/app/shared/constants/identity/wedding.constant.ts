@@ -4,7 +4,6 @@ import {
   formatBannerDate,
   formatModelDate,
   formatLongDate,
-  toGoogleCalendarStamp,
 } from '../../utils/wedding-datetime';
 
 const HUSBAND_NAME = 'Ethan';
@@ -27,8 +26,6 @@ const CEREMONY_ADDRESS = 'Carrera 00 # 00-00, Bogotá';
 const RECEPTION_PLACE = 'Gran Hotel Estelar';
 const RECEPTION_AREA = 'Salón Estelar';
 const RECEPTION_ADDRESS = 'Calle 00 # 00-00, Bogotá';
-
-const ASSETS_DIR = 'assets/images/model-05';
 
 /** Entrada: 'letter' abre una carta al hacer clic; 'heart' usa el loader del corazón. */
 export type EntranceAnimation = 'heart' | 'letter';
@@ -110,22 +107,6 @@ export const WEDDING_INFO = {
     url: ACTIVE_THEME.assets.music,
     volume: 0.3,
     loop: true,
-  },
-
-  assets: {
-    bannerImage: ACTIVE_THEME.assets.bannerImage,
-    decoration: ACTIVE_THEME.assets.decoration,
-    heroPhoto: `${ASSETS_DIR}/hero.jpg`,
-    galleryPhotos: [
-      `${ASSETS_DIR}/gallery-1.jpg`,
-      `${ASSETS_DIR}/gallery-2.jpg`,
-      `${ASSETS_DIR}/gallery-3.jpg`,
-      `${ASSETS_DIR}/gallery-4.jpg`,
-    ],
-    bestManPhoto: `${ASSETS_DIR}/party-best-man.jpg`,
-    groomsmanPhoto: `${ASSETS_DIR}/party-groomsman.jpg`,
-    rsvpPhoto: `${ASSETS_DIR}/rsvp.jpg`,
-    closingPhoto: `${ASSETS_DIR}/closing.jpg`,
   },
 
   animations: ACTIVE_THEME.animations,

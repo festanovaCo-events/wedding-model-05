@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import {
-  Calendar03Icon,
-  Time02Icon,
-  Location01Icon,
-  Navigation03Icon,
-} from '@hugeicons/core-free-icons';
+import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';
+import Time02Icon from '@hugeicons/core-free-icons/Time02Icon';
+import Location01Icon from '@hugeicons/core-free-icons/Location01Icon';
+import Navigation03Icon from '@hugeicons/core-free-icons/Navigation03Icon';
 import { MODEL_05_INFO } from '../../constants/copy/m05.constant';
 import { MODEL_05_IDENTITY } from '../../constants/identity/m05.constant';
 
